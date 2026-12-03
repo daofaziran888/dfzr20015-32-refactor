@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
+</head><body><main><header><a href="./marker.html">GPS标点</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
 <output id="status" aria-live="polite"></output><section>
   <h2>现场观察</h2>
   <form id="form">
@@ -19,6 +19,24 @@
       <button id="locate" class="secondary" type="button">记录当前位置</button
       ><small id="location"></small>
     </div>
+    <details id="manual-box">
+      <summary>无法定位？手工填写点位</summary>
+      <div class="controls">
+        <label
+          >纬度<input
+            id="manual-lat"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="-90 到 90" /></label
+        ><label
+          >经度<input
+            id="manual-lon"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="-180 到 180" /></label
+        ><button id="apply-manual" class="secondary" type="button">采用手工点</button>
+      </div>
+    </details>
     <p><button>保存到本机</button></p>
   </form>
 </section>
